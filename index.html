@@ -5,28 +5,77 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Antagonismo</title>
   <style>
-    body, html { margin:0; padding:0; height:100%; overflow:hidden; background:#000; }
-    iframe { width:100vw; height:100vh; border:none; display:block; }
-    #error { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:#f00; font-family:monospace; text-align:center; display:none; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0a0e14;
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    }
+
+    #mainFrame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    #error {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      max-width: min(90vw, 480px);
+      padding: 0.9rem 1.1rem;
+      background: #111822;
+      border: 1px solid #1f2937;
+      border-radius: 6px;
+      color: #e5e7eb;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      text-align: center;
+      display: none;
+    }
+
+    #error .error-code {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: #00d4ff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    #error .error-detail {
+      color: #9ca3af;
+    }
   </style>
 </head>
 <body>
   <iframe id="mainFrame" allowfullscreen allow="autoplay; fullscreen"></iframe>
-  <div id="error">Código ID inválido o no autorizado</div>
+  <div id="error" role="alert">
+    <span class="error-code">[ACCESS_DENIED // NO_LOG]</span>
+    <span class="error-detail">Código ID inválido o no autorizado</span>
+  </div>
 
   <script>
     const params = new URLSearchParams(window.location.search);
     const userId = params.get('id');
 
     let workerUrl = 'https://firefox.gothwebz.workers.dev';
+    const frame = document.getElementById('mainFrame');
+    const errorBox = document.getElementById('error');
 
     if (userId) {
-      workerUrl += `?secret=${encodeURIComponent(userId)}`; 
-      document.getElementById('mainFrame').src = workerUrl;
+      workerUrl += `?secret=${encodeURIComponent(userId)}`;
+      frame.src = workerUrl;
     } else {
-      document.getElementById('error').style.display = 'block';
- 
+      frame.style.display = 'none';
+      errorBox.style.display = 'block';
     }
   </script>
 </body>
 </html>
+
