@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <title>Antagonismo</title>
   <style>
     html, body {
@@ -54,7 +56,12 @@
   </style>
 </head>
 <body>
-  <iframe id="mainFrame" allowfullscreen allow="autoplay; fullscreen"></iframe>
+  <iframe
+    id="mainFrame"
+    referrerpolicy="no-referrer"
+    allowfullscreen
+    allow="autoplay; fullscreen"
+  ></iframe>
   <div id="error" role="alert">
     <span class="error-code">[ACCESS_DENIED // NO_LOG]</span>
     <span class="error-detail">Código ID inválido o no autorizado</span>
@@ -64,18 +71,23 @@
     const params = new URLSearchParams(window.location.search);
     const userId = params.get('id');
 
-    let workerUrl = 'https://firefox.gothwebz.workers.dev';
+    const workerBaseUrl = 'https://firefox.gothwebz.workers.dev';
     const frame = document.getElementById('mainFrame');
     const errorBox = document.getElementById('error');
 
-    if (userId) {
-      workerUrl += `?secret=${encodeURIComponent(userId)}`;
-      frame.src = workerUrl;
+    if (userId && userId.trim() !== '') {
+      const url = new URL(workerBaseUrl);
+      url.searchParams.set('secret', userId.trim());
+      errorBox.style.display = 'none';
+      frame.style.display = 'block';
+      frame.src = url.toString();
     } else {
+      frame.removeAttribute('src');
       frame.style.display = 'none';
       errorBox.style.display = 'block';
     }
   </script>
 </body>
 </html>
+
 
